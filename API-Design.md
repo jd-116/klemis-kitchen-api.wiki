@@ -20,11 +20,11 @@ This page contains information on the API design
 }
 ```
 
-### `GET /locations/{id}/items?search=string`
+### `GET /locations/{id}/products?search=string`
 
 ```ts
 {
-  "items": [
+  "products": [
     {
       "name": "string",
       "id": "string",
@@ -36,7 +36,7 @@ This page contains information on the API design
 }
 ```
 
-### `GET /locations/{id}/items/{id}`
+### `GET /locations/{id}/products/{id}`
 
 ```ts
 {
@@ -48,11 +48,11 @@ This page contains information on the API design
 }
 ```
 
-### `GET /items?search=string`
+### `GET /products?search=string`
 
 ```ts
 {
-  "items": [
+  "products": [
     {
       "name": "string",
       "id": "string",
@@ -63,7 +63,7 @@ This page contains information on the API design
 }
 ```
 
-### `GET /items/{id}`
+### `GET /products/{id}`
 
 ```ts
 {
