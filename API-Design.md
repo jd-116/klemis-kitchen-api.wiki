@@ -83,7 +83,6 @@ This page contains information on the API design
 ```ts
 {
   "id": "string",
-  "names": [ "string" ],
   "nutrition": "string(url) | null",
   "thumbnail": "string(url) | null",
 }
