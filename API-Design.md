@@ -57,6 +57,7 @@ This page contains information on the API design
       "name": "string",
       "id": "string",
       "thumbnail": "string(url) | null",
+      "nutritional_facts": "string(url) | null",
     },
     ...,
   ],
@@ -74,5 +75,27 @@ This page contains information on the API design
   "amounts": {
     "string(id)": number | null,
   },
+}
+```
+
+### `POST /product-metadata`
+
+```ts
+{
+  "id": "string",
+  "names": [ "string" ],
+  "nutrition": "string(url) | null",
+  "thumbnail": "string(url) | null",
+}
+```
+
+### `PATCH /product-metadata/{id}`
+
+This route includes new values for the modifiable fields (`"id"` and `"names"` are read-only).
+
+```ts
+{
+  "nutrition": "string(url) | null",
+  "thumbnail": "string(url) | null",
 }
 ```
