@@ -98,3 +98,59 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
   "thumbnail": "string(url) | null",
 }
 ```
+
+### `GET /product-metadata`
+
+```ts
+{
+  "product_metadata": [
+    {
+      "name": "string",
+      "id": "string",
+      "nutrition": "string(url) | null",
+      "thumbnail": "string(url) | null",
+    },
+    ...,
+  ],
+}
+```
+
+### `GET /announcements/`
+
+```ts
+{
+  "announcements": [
+    {
+      "id": "string",
+      "title": "string",
+      "text": "string",
+    },
+    ...,
+  ],
+}
+```
+
+### `POST /announcements/`
+
+```ts
+{
+  "id": "string",
+  "title": "string",
+  "text": "string",
+}
+```
+
+### `PATCH /announcements/{id}`
+
+```ts
+{
+  "title": "string",
+  "text": "string",
+}
+```
+
+### `DELETE /announcements/{id}`
+
+```ts
+
+```
