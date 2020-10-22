@@ -94,12 +94,12 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ```ts
 {
-  "nutrition": "string(url) | null",
-  "thumbnail": "string(url) | null",
+  "nutrition?": "string(url) | null",
+  "thumbnail?": "string(url) | null",
 }
 ```
 
-### `GET /product-metadata`
+### `GET /products`
 
 ```ts
 {
@@ -115,7 +115,7 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 }
 ```
 
-### `GET /announcements/`
+### `GET /announcements`
 
 ```ts
 {
@@ -123,20 +123,22 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
     {
       "id": "string",
       "title": "string",
-      "text": "string",
+      "body": "string",
+      "timestamp": "string",
     },
     ...,
   ],
 }
 ```
 
-### `POST /announcements/`
+### `POST /announcements`
 
 ```ts
 {
   "id": "string",
   "title": "string",
-  "text": "string",
+  "body": "string",
+  "timestamp": "string",
 }
 ```
 
@@ -144,8 +146,8 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ```ts
 {
-  "title": "string",
-  "text": "string",
+  "title?": "string | null",
+  "body?": "string | null",
 }
 ```
 
