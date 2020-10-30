@@ -78,7 +78,7 @@ This page contains information on the API design
 }
 ```
 
-### `PATCH /product-metadata/{id}`
+### `PATCH /product/{id}`
 
 This route includes new values for the modifiable fields (`"id"` and `"names"` are read-only).
 
