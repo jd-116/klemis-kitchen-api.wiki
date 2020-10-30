@@ -78,16 +78,6 @@ This page contains information on the API design
 }
 ```
 
-### `POST /product-metadata`
-
-```ts
-{
-  "id": "string",
-  "nutrition": "string(url) | null",
-  "thumbnail": "string(url) | null",
-}
-```
-
 ### `PATCH /product-metadata/{id}`
 
 This route includes new values for the modifiable fields (`"id"` and `"names"` are read-only).
