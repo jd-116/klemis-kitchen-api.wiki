@@ -192,3 +192,12 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
   "admin_access?": bool,
 }
 ```
+
+### `POST /upload`
+
+```ts
+{
+  "username": "string",
+  "admin_access": bool,
+}
+```
