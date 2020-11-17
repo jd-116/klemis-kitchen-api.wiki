@@ -197,7 +197,11 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ```ts
 {
-  "username": "string",
-  "admin_access": bool,
+  "file": <file data>
+}
+```
+```ts
+{
+  "url": "string"
 }
 ```
