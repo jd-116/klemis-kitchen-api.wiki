@@ -146,3 +146,49 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 ```ts
 
 ```
+
+### `GET /memberships`
+
+```ts
+{
+  "memberships": [
+    {
+      "username": "string",
+      "admin_access": bool,
+    },
+    ...,
+  ],
+}
+```
+
+### `GET /memberships/{username}`
+
+```ts
+{
+  "username": "string",
+  "admin_access": bool,
+}
+```
+
+### `POST /memberships`
+
+```ts
+{
+  "username": "string",
+  "admin_access": bool,
+}
+```
+
+### `DELETE /memberships/{username}`
+
+```ts
+```
+
+### `PATCH /memberships/{username}`
+
+```ts
+{
+  "username?": "string",
+  "admin_access?": bool,
+}
+```
