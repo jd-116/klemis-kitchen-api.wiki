@@ -1,6 +1,20 @@
-This page contains information on the API design
+This page contains information on the API design.
 
-### `GET /locations`
+# Authentication
+
+In general, most routes other than `/auth/login` and `/auth/token-exchange` require authentication. This is done using the `Authorization` HTTP header and a bearer token. Once a fully-exchanged token has been issued to a user, it can be used as follows:
+
+```http
+Authorization: Bearer <token>
+```
+
+# Routes
+
+## Locations
+
+### Get all locations
+
+`GET /locations`
 
 #### Response
 
@@ -8,8 +22,8 @@ This page contains information on the API design
 {
   "locations": [
     {
-      "name": "string",
-      "id": "string",
+      "name": string,
+      "id": string,
       "location": {
         "latitude": number,
         "longitude": number,
@@ -21,7 +35,9 @@ This page contains information on the API design
 }
 ```
 
-### `GET /locations/{id}/products?search=string`
+### Get all products at location by ID with optional search
+
+`GET /locations/{id}/products?search=string`
 
 #### Response
 
@@ -29,9 +45,9 @@ This page contains information on the API design
 {
   "products": [
     {
-      "name": "string",
-      "id": "string",
-      "thumbnail": "string(url) | null",
+      "name": string,
+      "id": string,
+      "thumbnail": string[url] | null,
       "amount": number,
     },
     ...,
@@ -39,21 +55,66 @@ This page contains information on the API design
 }
 ```
 
-### `GET /locations/{id}/products/{id}`
+### Get product by ID at location by ID
+
+`GET /locations/{id}/products/{id}`
 
 #### Response
 
 ```ts
 {
-  "name": "string",
-  "id": "string",
-  "thumbnail": "string(url) | null",
-  "nutritional_facts": "string(url) | null",
+  "name": string,
+  "id": string,
+  "thumbnail": string[url] | null,
+  "nutritional_facts": string[url] | null,
   "amount": number,
 }
 ```
 
-### `GET /products?search=string`
+### Create new location
+
+`POST /locations`
+
+#### Request
+
+```ts
+{
+  "id": string,
+  "name": string,
+  "transact_identifier": string,
+  "location": {
+    "latitude": number,
+    "longitude": number,
+  },
+}
+```
+
+### Update location by ID
+
+`PATCH /locations/{id}`
+
+#### Request
+
+```ts
+{
+  "name": string | null,
+  "transact_identifier": string | null,
+  "location": {
+    "latitude": number,
+    "longitude": number,
+  } | null,
+}
+```
+
+### Delete location by ID
+
+`DELETE /locations/{id}`
+
+## Products
+
+### Get all products with optional search
+
+`GET /products?search=string`
 
 #### Response
 
@@ -61,64 +122,54 @@ This page contains information on the API design
 {
   "products": [
     {
-      "name": "string",
-      "id": "string",
-      "thumbnail": "string(url) | null",
-      "nutritional_facts": "string(url) | null",
+      "name": string,
+      "id": string,
+      "thumbnail": string[url] | null,
+      "nutritional_facts": string[url] | null,
     },
     ...,
   ],
 }
 ```
 
-### `GET /products/{id}`
+### Get product by ID
+
+`GET /products/{id}`
 
 #### Response
 
 ```ts
 {
-  "name": "string",
-  "id": "string",
-  "thumbnail": "string(url) | null",
-  "nutritional_facts": "string(url) | null",
+  "name": string,
+  "id": string,
+  "thumbnail": string[url] | null,
+  "nutritional_facts": string[url] | null,
   "amounts": {
     "string(id)": number | null,
   },
 }
 ```
 
-### `PATCH /products/{id}`
+### Update product metadata by ID
+
+`PATCH /products/{id}`
 
 #### Request
 
-This route includes new values for the modifiable fields (`"id"` and `"names"` are read-only).
+This route includes new values for the modifiable fields (`"id"` and `"name"` are read-only).
 
 ```ts
 {
-  "nutrition?": "string(url) | null",
-  "thumbnail?": "string(url) | null",
+  "nutrition"?: string[url] | null,
+  "thumbnail"?: string[url] | null,
 }
 ```
 
-### `GET /products`
+## Announcements
 
-#### Response
+### Get all announcements
 
-```ts
-{
-  "product_metadata": [
-    {
-      "name": "string",
-      "id": "string",
-      "nutrition": "string(url) | null",
-      "thumbnail": "string(url) | null",
-    },
-    ...,
-  ],
-}
-```
-
-### `GET /announcements`
+`GET /announcements`
 
 #### Response
 
@@ -126,43 +177,53 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 {
   "announcements": [
     {
-      "id": "string",
-      "title": "string",
-      "body": "string",
-      "timestamp": "string",
+      "id": string,
+      "title": string,
+      "body": string,
+      "timestamp": string,
     },
     ...,
   ],
 }
 ```
 
-### `POST /announcements`
+### Create new announcement
+
+`POST /announcements`
 
 #### Request
 
 ```ts
 {
-  "id": "string",
-  "title": "string",
-  "body": "string",
-  "timestamp": "string",
+  "id": string,
+  "title": string,
+  "body": string,
+  "timestamp": string,
 }
 ```
 
-### `PATCH /announcements/{id}`
+### Update announcement by ID
+
+`PATCH /announcements/{id}`
 
 #### Request
 
 ```ts
 {
-  "title?": "string | null",
-  "body?": "string | null",
+  "title"?: string | null,
+  "body"?: string | null,
 }
 ```
 
-### `DELETE /announcements/{id}`
+### Delete announcement by ID
 
-### `GET /memberships`
+`DELETE /announcements/{id}`
+
+## Memberships
+
+### Get all memberships
+
+`GET /memberships`
 
 #### Response
 
@@ -170,7 +231,7 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 {
   "memberships": [
     {
-      "username": "string",
+      "username": string,
       "admin_access": bool,
     },
     ...,
@@ -178,48 +239,62 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 }
 ```
 
-### `GET /memberships/{username}`
+## Memberships
+
+### Get membership by username
+
+`GET /memberships/{username}`
 
 #### Response
 
 ```ts
 {
-  "username": "string",
+  "username": string,
   "admin_access": bool,
 }
 ```
 
-### `POST /memberships`
+### Create new membership
+
+`POST /memberships`
 
 #### Request
 
 ```ts
 {
-  "username": "string",
+  "username": string,
   "admin_access": bool,
 }
 ```
 
-### `DELETE /memberships/{username}`
+### Delete membership by ID
 
-### `PATCH /memberships/{username}`
+`DELETE /memberships/{username}`
+
+### Update membership by ID
+
+`PATCH /memberships/{username}`
 
 #### Request
 
 ```ts
 {
-  "username?": "string",
+  "username?": string,
   "admin_access?": bool,
 }
 ```
 
-### `POST /upload`
+## Upload
+
+### Upload file
+
+`POST /upload`
 
 #### Request
 
 The request body is a multi-part form data:
 
-```ts
+```http
 file: <file binary data>
 ```
 
@@ -227,15 +302,21 @@ file: <file binary data>
 
 ```ts
 {
-  "url": "string"
+  "url": string,
 }
 ```
 
-### `GET /auth/login?redirect_uri=string`
+## Authentication
+
+### Login via CAS
+
+`GET /auth/login?redirect_uri=string`
 
 The login route redirects to the GT Single Sign-On service and authenticates via CAS. After the user signs in, they are redirected back to whatever URL they originally gave in the `redirect_uri` query parameter, with the addition that `?code=XXXX` is added to the URI (which is used during token exchange). This imitates the OAuth 2 Authorization Code grant flow, although it doesn't exactly conform to the spec.
 
-### `POST /auth/token-exchange`
+### Exchange auth code for token
+
+`POST /auth/token-exchange`
 
 #### Request
 
@@ -247,16 +328,45 @@ The login route redirects to the GT Single Sign-On service and authenticates via
 
 ```ts
 {
-  "token": "string",
+  "token": string,
   "session": {
-    "username": "string",
-    "first_name": "string",
-    "last_name": "string",
-    "issued_at": "string(rfc 3339)",
-    "expires_after?": number
+    "username": string,
+    "first_name": string,
+    "last_name": string,
+    "issued_at": string[rfc 3339],
+    "expires_after": number | null,
   },
   "permissions": {
-    "admin_access": boolean
-  }
+    "admin_access": boolean,
+  },
 }
 ```
+
+### Get session
+
+`GET /auth/session`
+
+#### Response
+
+```ts
+{
+  "session": {
+    "username": string,
+    "first_name": string,
+    "last_name": string,
+    "issued_at": string[rfc 3339],
+    "expires_after": number | null,
+  },
+  "permissions": {
+    "admin_access": boolean,
+  },
+}
+```
+
+## Uncategorized
+
+### Perform health check
+
+`GET /health`
+
+Returns a 204 (no content)
