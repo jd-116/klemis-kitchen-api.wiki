@@ -2,13 +2,14 @@ This page contains information on the API design
 
 ### `GET /locations`
 
+#### Response
+
 ```ts
 {
   "locations": [
     {
       "name": "string",
       "id": "string",
-      "last_delivery": "string(iso 8601) | null",
       "location": {
         "latitude": number,
         "longitude": number,
@@ -21,6 +22,8 @@ This page contains information on the API design
 ```
 
 ### `GET /locations/{id}/products?search=string`
+
+#### Response
 
 ```ts
 {
@@ -38,6 +41,8 @@ This page contains information on the API design
 
 ### `GET /locations/{id}/products/{id}`
 
+#### Response
+
 ```ts
 {
   "name": "string",
@@ -49,6 +54,8 @@ This page contains information on the API design
 ```
 
 ### `GET /products?search=string`
+
+#### Response
 
 ```ts
 {
@@ -66,6 +73,8 @@ This page contains information on the API design
 
 ### `GET /products/{id}`
 
+#### Response
+
 ```ts
 {
   "name": "string",
@@ -80,6 +89,8 @@ This page contains information on the API design
 
 ### `PATCH /products/{id}`
 
+#### Request
+
 This route includes new values for the modifiable fields (`"id"` and `"names"` are read-only).
 
 ```ts
@@ -90,6 +101,8 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 ```
 
 ### `GET /products`
+
+#### Response
 
 ```ts
 {
@@ -107,6 +120,8 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ### `GET /announcements`
 
+#### Response
+
 ```ts
 {
   "announcements": [
@@ -123,6 +138,8 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ### `POST /announcements`
 
+#### Request
+
 ```ts
 {
   "id": "string",
@@ -134,6 +151,8 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ### `PATCH /announcements/{id}`
 
+#### Request
+
 ```ts
 {
   "title?": "string | null",
@@ -143,11 +162,9 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ### `DELETE /announcements/{id}`
 
-```ts
-
-```
-
 ### `GET /memberships`
+
+#### Response
 
 ```ts
 {
@@ -163,6 +180,8 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ### `GET /memberships/{username}`
 
+#### Response
+
 ```ts
 {
   "username": "string",
@@ -171,6 +190,8 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 ```
 
 ### `POST /memberships`
+
+#### Request
 
 ```ts
 {
@@ -181,10 +202,9 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ### `DELETE /memberships/{username}`
 
-```ts
-```
-
 ### `PATCH /memberships/{username}`
+
+#### Request
 
 ```ts
 {
@@ -195,23 +215,48 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
 
 ### `POST /upload`
 
+#### Request
+
+The request body is a multi-part form data:
+
 ```ts
-{
-  "file": <file data>
-}
+file: <file binary data>
 ```
+
+#### Response
+
 ```ts
 {
   "url": "string"
 }
 ```
 
-### `GET /auth/login`
+### `GET /auth/login?redirect_uri=string`
+
+The login route redirects to the GT Single Sign-On service and authenticates via CAS. After the user signs in, they are redirected back to whatever URL they originally gave in the `redirect_uri` query parameter, with the addition that `?code=XXXX` is added to the URI (which is used during token exchange). This imitates the OAuth 2 Authorization Code grant flow, although it doesn't exactly conform to the spec.
+
+### `POST /auth/token-exchange`
+
+#### Request
+
+```
+<auth_code_from_login>
+```
+
+#### Response
 
 ```ts
 {
-  "username": "string",
-  "admin_access": bool,
+  "token": "string",
+  "session": {
+    "username": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "issued_at": "string(rfc 3339)",
+    "expires_after?": number
+  },
+  "permissions": {
+    "admin_access": boolean
+  }
 }
 ```
-
