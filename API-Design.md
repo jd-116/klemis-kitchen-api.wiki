@@ -89,6 +89,20 @@ Authorization: Bearer <token>
 }
 ```
 
+#### Response
+
+```ts
+{
+  "id": string,
+  "name": string,
+  "transact_identifier": string,
+  "location": {
+    "latitude": number,
+    "longitude": number,
+  },
+}
+```
+
 ### Update location by ID
 
 `PATCH /locations/{id}`
@@ -106,9 +120,25 @@ Authorization: Bearer <token>
 }
 ```
 
+#### Response
+
+```ts
+{
+  "id": string,
+  "name": string,
+  "transact_identifier": string,
+  "location": {
+    "latitude": number,
+    "longitude": number,
+  },
+}
+```
+
 ### Delete location by ID
 
 `DELETE /locations/{id}`
+
+Returns `204` (no content) upon success
 
 ## Products
 
@@ -165,6 +195,16 @@ This route includes new values for the modifiable fields (`"id"` and `"name"` ar
 }
 ```
 
+#### Response
+
+```ts
+{
+  "id": string,
+  "thumbnail": string[url] | null,
+  "nutritional_facts": string[url] | null,
+}
+```
+
 ## Announcements
 
 ### Get all announcements
@@ -195,6 +235,16 @@ This route includes new values for the modifiable fields (`"id"` and `"name"` ar
 
 ```ts
 {
+  "title": string,
+  "body": string,
+  "timestamp": string,
+}
+```
+
+#### Response
+
+```ts
+{
   "id": string,
   "title": string,
   "body": string,
@@ -215,9 +265,22 @@ This route includes new values for the modifiable fields (`"id"` and `"name"` ar
 }
 ```
 
+#### Response
+
+```ts
+{
+  "id": string,
+  "title": string,
+  "body": string,
+  "timestamp": string,
+}
+```
+
 ### Delete announcement by ID
 
 `DELETE /announcements/{id}`
+
+Returns `204` (no content) upon success
 
 ## Memberships
 
@@ -238,8 +301,6 @@ This route includes new values for the modifiable fields (`"id"` and `"name"` ar
   ],
 }
 ```
-
-## Memberships
 
 ### Get membership by username
 
@@ -267,9 +328,20 @@ This route includes new values for the modifiable fields (`"id"` and `"name"` ar
 }
 ```
 
+#### Response
+
+```ts
+{
+  "username": string,
+  "admin_access": bool,
+}
+```
+
 ### Delete membership by ID
 
 `DELETE /memberships/{username}`
+
+Returns `204` (no content) upon success
 
 ### Update membership by ID
 
@@ -279,8 +351,16 @@ This route includes new values for the modifiable fields (`"id"` and `"name"` ar
 
 ```ts
 {
-  "username?": string,
   "admin_access?": bool,
+}
+```
+
+#### Response
+
+```ts
+{
+  "username": string,
+  "admin_access": bool,
 }
 ```
 
