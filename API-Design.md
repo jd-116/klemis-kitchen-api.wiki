@@ -205,3 +205,13 @@ This route includes new values for the modifiable fields (`"id"` and `"names"` a
   "url": "string"
 }
 ```
+
+### `GET /auth/login`
+
+```ts
+{
+  "username": "string",
+  "admin_access": bool,
+}
+```
+
