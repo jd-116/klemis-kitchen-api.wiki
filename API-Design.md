@@ -336,13 +336,13 @@ Returns `204` (no content) upon success
 }
 ```
 
-### Delete membership by ID
+### Delete membership by username
 
 `DELETE /memberships/{username}`
 
 Returns `204` (no content) upon success
 
-### Update membership by ID
+### Update membership by username
 
 `PATCH /memberships/{username}`
 
