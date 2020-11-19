@@ -79,7 +79,6 @@ Authorization: Bearer <token>
 
 ```ts
 {
-  "id": string,
   "name": string,
   "transact_identifier": string,
   "location": {
